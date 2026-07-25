@@ -35,8 +35,7 @@ Trajectory spread across 100 deterministic episodes (reset-noise fan-out):
 Distance 18.04 m ± 2.11 (deterministic), survival 0.97; 16.13 m / 0.84 stochastic. Full
 numbers in [`controllers/ppo/ppo_eval/v41/metrics.json`](controllers/ppo/ppo_eval/v41/metrics.json);
 cross-version comparison in [`summary.csv`](controllers/ppo/ppo_eval/summary.csv). Honest
-limitation: the gait is a bounding/gallop, not a clean trot — energy shaping fixed foot-drag
-but pushed toward a ballistic bound; gait quality is the next target (AMP).
+limitation: the gait is a bounding/gallop, not a clean trot. 
 
 **PID** — joint-setpoint tracking on the torque plant (`controller-v1.xml`):
 
