@@ -55,7 +55,7 @@
     raw torque for the motors to apply.
     indices correspond to actuators.
 
-## Loop Drivers"
+## Loop Drivers
     program has a rhythm: step, read compute, write, repeat. read after a step has occured. step should happen first.
 
     functions with mj_ prefixes are c functions that mutate data.

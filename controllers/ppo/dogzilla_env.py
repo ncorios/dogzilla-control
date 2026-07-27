@@ -48,7 +48,7 @@ measure at runtime — IMU + servo angle feedback only. No privileged simulator 
 
 Deliberately excluded (available in sim, NOT on hardware — kept out of the policy
 input to avoid a sim-to-real gap): base linear velocity (qvel[0:3]), per-joint
-velocities, and contact forces. These may appear in the reward (sim-only at train
+velocities, heading direction and contact forces. These may appear in the reward (sim-only at train
 time) but never in the observation.
 
 ## Rewards
@@ -131,19 +131,19 @@ on velocities, so each episode starts slightly varied around the standing pose.
         xml_file: str = DEFAULT_XML,
         frame_skip: int = 5,
         default_camera_config: dict[str, float | int] = DEFAULT_CAMERA_CONFIG,
-        forward_reward_weight: float = 2.5,
-        smoothness_cost_weight: float = .01,
-        healthy_reward_weight: float = 2,
+        forward_reward_weight: float = 10,
+        smoothness_cost_weight: float = .001,
+        healthy_reward_weight: float = 4,
         stability_reward_weight: float = 0,
         turning_cost_weight: float = 0,
-        y_drift_cost_weight: float = 1,
+        y_drift_cost_weight: float = 0.1,
         asymmetry_cost_weight: float = 0,
-        heading_cost_weight: float = 1,
-        heading_lin_weight: float = 0.1,
-        heading_quad_weight: float = 0.005,
+        heading_cost_weight: float = 0.1,
+        heading_lin_weight: float = 0,
+        heading_quad_weight: float = 0,
         heading_center_gain: float = 1.0,
         heading_max_correction: float = 0.05,
-        energy_cost_weight: float = 0.008,
+        energy_cost_weight: float = 0.001,
         main_body: int | str = "base",
         terminate_when_unhealthy: bool = True,
         healthy_z_range: tuple[float, float] = (0.05, 0.17),
@@ -365,11 +365,6 @@ on velocities, so each episode starts slightly varied around the standing pose.
           heading_cost_weight    — overall strength. Keep it a small fraction of forward_reward
                                    (~5/step); v23 showed over-weighting freezes the gait.
 
-        OVERLAP WITH y_drift: both pull to y=0. Consider y_drift_weight=0 when testing this
-        so they don't fight; they address the same problem from different angles (heading vs
-        position). If both are on, they stack — watch for the freeze-in-place exploit.
-
-        VERIFY: stand pose (y=0, facing +x) → desired_yaw=0, yaw=0, err=0, cost~0.
         """
         y = self.data.qpos[1]
         desired_yaw = -np.clip(self.heading_center_gain * y,

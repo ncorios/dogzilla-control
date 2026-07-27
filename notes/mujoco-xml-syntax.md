@@ -488,14 +488,3 @@ python mujoco_experiments/sim.py
 
 The viewer window shows the arm in 3D. After it finishes, a plot saves to `outputs/step_response.png` with three panels: angle tracking, velocity, and control effort over time.
 
-### What to experiment with
-
-**P-only** — set `ki=0, kd=0`. Watch it oscillate around the target and never settle (underdamped) or settle below the target (steady-state error from gravity).
-
-**PD** — add `kd=5`. Oscillation damps out but steady-state error remains because gravity is a constant disturbance the P-term alone can't cancel.
-
-**PID** — add `ki=10`. Integral winds up to cancel gravity. Watch for overshoot — if it's too aggressive, the integral saturates `ctrlrange` and you see windup.
-
-**Kill gravity** — change `<option gravity="0 0 0"/>` in the XML. Now P-only should nail the target with no steady-state error. This isolates your controller from the gravity disturbance and confirms it works in the simple case.
-
-**Anti-windup** — set a very high `ki` (like 100) and watch the integral term blow up, then verify the clamping logic in the PID class prevents it.

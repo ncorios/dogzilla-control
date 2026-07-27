@@ -11,6 +11,12 @@ Run:
     e.g. python controllers/ppo/ppo_training.py 35 --steps 5000000 --envs 8
 
 Then evaluate with:  python controllers/ppo/ppo_log.py <version>
+
+Watch TensorBoard logs with:
+
+cd ~/dogzilla-control/controllers/ppo
+tensorboard --logdir tb_logs
+
 """
 import os
 import numpy as np
@@ -101,9 +107,10 @@ def train(version, total_timesteps=1_000_000, n_envs=None):
         verbose=1,
     )
     
-    model.learning_rate = 2e-5 # dr ponce recommendation
-    model.lr_schedule = lambda _: 2e-5 # SB3 uses the schedule internally; set both
-    model.ent_coef = 0.001
+    # model.learning_rate = 2e-5 # dr ponce recommendation
+    # model.lr_schedule = lambda _: 2e-5 # SB3 uses the schedule internally; set both
+    # model.ent_coef = 0.001
+    # custom hyperparameteres above, set if you want
     
     model.set_logger(configure(os.path.join(HERE, "tb_logs", f"v{version}"), ["stdout", "tensorboard"]))
     callback = RewardTermsCallback()
@@ -126,4 +133,4 @@ if __name__ == "__main__":
     train(args.version, total_timesteps=args.steps, n_envs=args.envs)
 
 #copy and paste to run, add version name (be careful, will rewrite), steps, envs at end
-# ex: python3 controllers/ppo/ppo_training.py 35 --steps 5000000 --envs 8 
+# ex: python3 controllers/ppo/ppo_training.py 42 --steps 1000000 --envs 8 
