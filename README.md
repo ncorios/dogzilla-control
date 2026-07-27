@@ -95,10 +95,10 @@ pip install -r requirements.txt
 ```bash
 # PID — run a tracking episode, then plot it
 python controllers/pid/log_pid_run.py      # -> run_log.npz
-python controllers/pid/plot_pid_log.py     # -> tracking.png, error.png
+python controllers/pid/plot_pid_log.py   # -> tracking.png, error.png
 
 # PPO — reproduce the best policy's eval (weights committed: v41)
-python controllers/ppo/ppo_log.py 41 --episodes 100   # committed metrics are n=100; default is 10
+python controllers/ppo/ppo_log.py 42 --episodes 100 --no-video  # committed metrics are n=100; default is 10, skips video log. will overwrite metrics
 mjpython controllers/ppo/ppo_watch.py 41       # live viewer (macOS: mjpython, else python)
 
 # PPO — train from scratch / fine-tune (optional)
