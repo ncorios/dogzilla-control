@@ -1,4 +1,4 @@
-# PID & PPO Controllers for Dogzilla S2 Quadruped
+# PID & PPO Controllers for Dogzilla-S2 Quadruped
 
 Code for a Controller comparison study on a 12-DOF quadruped (XGO Dogzilla S2) in MuJoCo.
 
@@ -63,7 +63,7 @@ python controllers/pid/log_pid_run.py      # -> run_log.npz
 python controllers/pid/plot_pid_log.py   # -> tracking.png, error.png
 
 # PPO — reproduce the best policy's eval (weights committed: v41)
-python controllers/ppo/ppo_log.py 42 --episodes 100 --no-video  # committed metrics are n=100; default is 10, skips video log. will overwrite metrics
+python controllers/ppo/ppo_log.py 41 --episodes 100 --no-video  # committed metrics are n=100; default is 10, skips video log. will overwrite metrics
 mjpython controllers/ppo/ppo_watch.py 41       # live viewer (macOS: mjpython, else python)
 
 # PPO — train from scratch / fine-tune (optional)
