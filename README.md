@@ -1,49 +1,12 @@
-# MISTI 2026 — Quadruped Controller Comparison
+Code for a Controller comparison study on a 12-DOF quadruped (XGO Dogzilla S2) in MuJoCo.
 
-Controller comparison study on a 12-DOF quadruped (XGO Dogzilla S2) in MuJoCo.
+Part of my 2026 research internship
+
 Goal: implement and benchmark PID, MPC, and PPO on standard dog locomotion.
 
-## Status
-| Controller | Status |
-|------------|--------|
-| PID        | Done: ~16 mrad RMSE avg across joints |
-| MPC        | In progress |
-| PPO        | Done: v41 walks ~18 m in a 1000-step episode (n=100 deterministic), 97% survival; eval in `controllers/ppo/ppo_eval/` |
+I co-built the PID controller, fully built PPO. Coworker built MPC, which is not in this repo.
 
-## Scope
-
-The MuJoCo plant models and their parameters were provided by a graduate student in the
-lab and, apart from the addition of sensors mimicing the onboard IMU, are unmodified. The contribution in this repo is the controllers themselves and the scripts used to evaluate them.
-
-**Contributions.** This was a two-person project:
-
-- **PPO** is Nico's — the learning environment, reward design, training, and evaluation.
-- **MPC** is James's — the control loop and logic (in a separate repo, not yet merged here).
-- **PID** was a collaboration — Nico wrote the PID class (`pid.py`) and the run/log/plot
-  scripts; James wrote the control loop and logic.
-
-## Results
-
-**PPO (v41) rollout** — learned position policy, deterministic no-reset-noise episode in MuJoCo:
-
-![PPO v41 rollout (no noise)](controllers/ppo/ppo_eval/v41/v41_rollout_nonoise.gif)
-
-Trajectory spread across 100 deterministic episodes (reset-noise fan-out):
-
-![PPO v41 trajectories (100 runs)](controllers/ppo/ppo_eval/v41/trajectory_100_runs_v41.png)
-
-Distance 18.04 m ± 2.11 (deterministic), survival 0.97; 16.13 m / 0.84 stochastic. Full
-numbers in [`controllers/ppo/ppo_eval/v41/metrics.json`](controllers/ppo/ppo_eval/v41/metrics.json);
-cross-version comparison in [`summary.csv`](controllers/ppo/ppo_eval/summary.csv). Honest
-limitation: the gait is a bounding/gallop, not a clean trot. 
-
-**PID** — joint-setpoint tracking on the torque plant (`controller-v1.xml`):
-
-| tracking | error |
-|----------|-------|
-| ![PID tracking](results/PID_v1_tracking.png) | ![PID error](results/PID_v1_error.png) |
-
-~16 mrad RMSE across joints (per-joint 11.5–19.1).
+Messy but works. Lots of fun tests and detailed logging. Plot PID tracking + error, automatic evals for PPO training runs, watch TensorBoard log.
 
 ## Directory
 
