@@ -1,3 +1,5 @@
+# PID & PPO Controllers for Dogzilla S2 Quadruped
+
 Code for a Controller comparison study on a 12-DOF quadruped (XGO Dogzilla S2) in MuJoCo.
 
 Part of my 2026 research internship
